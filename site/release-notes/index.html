@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Release Notes - Containers</title>
+    <meta name="description" content="What's new in each release of Containers, the native macOS app for running Linux containers.">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="mask-icon" href="../favicon.svg" color="#333333">
+    <link rel="stylesheet" href="../styles/main.css">
+    <script>
+        // Applied before the page draws, so a saved appearance doesn't flash the system one first.
+        // Uses the key DocC saves to, so the landing page and documentation share the choice.
+        try {
+            document.documentElement.dataset.colorScheme = localStorage.getItem("developer.setting.preferredColorScheme") || "auto";
+        } catch {
+            document.documentElement.dataset.colorScheme = "auto";
+        }
+    </script>
+    <script src="../scripts/main.js" defer></script>
+</head>
+<body>
+    <nav class="localnav" aria-label="Containers">
+        <div class="localnav-content">
+            <a class="localnav-title" href="../">Containers</a>
+            <input type="checkbox" id="localnav-menustate" class="localnav-menustate">
+            <ul class="localnav-menu">
+                <li><a class="localnav-link" href="../">Overview</a></li>
+                <li><span class="localnav-link current" aria-current="page">Release Notes</span></li>
+            </ul>
+            <div class="localnav-actions">
+                <label for="localnav-menustate" class="localnav-menucta" aria-label="Menu">
+                    <span class="localnav-chevron"></span>
+                </label>
+                <!-- TODO: Replace with the Mac App Store URL once the app is published. -->
+                <a class="button button-pill" href="../#download">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="release-notes">
+        <h1>Release Notes</h1>
+
+        <!-- Newest release first. Copy a section for each release, and keep its features in step
+             with Containers/Models/Shared/AppInfo.swift in the try-containers/Containers repo,
+             which the app's What's New sheet shows. -->
+        <section class="release">
+            <h2>Containers 0.1</h2>
+            <!-- TODO: Set the release date once the version ships. -->
+            <p class="release-date">Upcoming release</p>
+            <p>The first release of Containers, a native macOS app for running Linux containers on Apple&nbsp;silicon.</p>
+            <h3>Features</h3>
+            <ul>
+                <li>Create and run Linux containers as lightweight virtual machines on your&nbsp;Mac.</li>
+                <li>Pull and run OCI-compatible images from container registries, build them from a Dockerfile, or load them from a local&nbsp;archive.</li>
+                <li>Written in Swift and designed to get the most out of Apple&nbsp;silicon.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                    <ol>
+                        <li><a href="../">Containers</a></li>
+                        <li><span aria-current="page">Release Notes</span></li>
+                    </ol>
+                </nav>
+                <div class="color-scheme-toggle" role="radiogroup" aria-label="Appearance">
+                    <button type="button" role="radio" data-color-scheme="light">Light</button>
+                    <button type="button" role="radio" data-color-scheme="dark">Dark</button>
+                    <button type="button" role="radio" data-color-scheme="auto">Auto</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Containers. Containers is not affiliated with Apple&nbsp;Inc.</p>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/try-containers/Containers/blob/main/PRIVACY_POLICY.md">Privacy Policy</a></li>
+                    <li><a href="https://github.com/try-containers/Containers/blob/main/LICENSE.md">License</a></li>
+                    <li><a href="https://www.buymeacoffee.com/armartinez">Buy Me a Coffee</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

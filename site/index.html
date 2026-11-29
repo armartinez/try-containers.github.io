@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Containers - Run Linux containers on your Mac</title>
+    <meta name="description" content="Containers is a free, native macOS app for pulling, building and running Linux containers with Apple's Containerization framework.">
+    <link rel="icon" href="favicon.ico">
+    <link rel="mask-icon" href="favicon.svg" color="#333333">
+    <link rel="stylesheet" href="styles/main.css">
+    <script>
+        // Applied before the page draws, so a saved appearance doesn't flash the system one first.
+        // Uses the key DocC saves to, so the landing page and documentation share the choice.
+        try {
+            document.documentElement.dataset.colorScheme = localStorage.getItem("developer.setting.preferredColorScheme") || "auto";
+        } catch {
+            document.documentElement.dataset.colorScheme = "auto";
+        }
+    </script>
+    <script src="scripts/main.js" defer></script>
+</head>
+<body>
+    <nav class="localnav" aria-label="Containers">
+        <div class="localnav-content">
+            <a class="localnav-title" href="./">Containers</a>
+            <input type="checkbox" id="localnav-menustate" class="localnav-menustate">
+            <ul class="localnav-menu">
+                <li><span class="localnav-link current" aria-current="page">Overview</span></li>
+                <li><a class="localnav-link" href="release-notes/">Release Notes</a></li>
+            </ul>
+            <div class="localnav-actions">
+                <label for="localnav-menustate" class="localnav-menucta" aria-label="Menu">
+                    <span class="localnav-chevron"></span>
+                </label>
+                <!-- TODO: Replace with the Mac App Store URL once the app is published. -->
+                <a class="button button-pill" href="#download">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="bg-gradient">
+        <section class="section section-hero">
+            <div class="section-content text-center">
+                <h1 class="headline">Run Linux containers on your&nbsp;Mac</h1>
+                <p class="intro">Containers makes it easy to manage Linux containers. The app takes care of everything, with no daemon or command-line tools to&nbsp;install.</p>
+            </div>
+            <figure class="hero-image">
+                <img class="hero-light" src="images/hero.png" alt="The Containers dashboard listing containers on a MacBook Pro." width="1960" height="1290">
+                <img class="hero-dark" src="images/hero-dark.png" alt="The Containers dashboard listing containers on a MacBook Pro." width="1960" height="1290" loading="lazy">
+            </figure>
+        </section>
+
+        <section class="section section-features">
+            <div class="section-content">
+                <div class="row row-features">
+                    <div class="column">
+                        <h2>All in one place</h2>
+                        <p>Pull, build and load images, run them as containers, and manage the volumes and networks they depend on. Containers handles every part of working with containers, so you never need another&nbsp;tool.</p>
+                        <img class="screenshot screenshot-sheet screenshot-light" src="images/all-in-one.png" alt="The sheets for building an image from a Dockerfile, creating a volume and running a container, one in front of the other." width="1544" height="1184">
+                        <img class="screenshot screenshot-sheet screenshot-dark" src="images/all-in-one-dark.png" alt="The sheets for building an image from a Dockerfile, creating a volume and running a container, one in front of the other." width="1544" height="1184" loading="lazy">
+                    </div>
+                    <div class="column">
+                        <h2>Registries, built in</h2>
+                        <p>Containers integrates with popular image registries like Docker Hub. Browse what's popular, get suggestions as you type, and choose from every tag an image&nbsp;has.</p>
+                        <img class="screenshot screenshot-sheet screenshot-light" src="images/pull.png" alt="Choosing options for a new image, with popular images from Docker Hub." width="1544" height="1184">
+                        <img class="screenshot screenshot-sheet screenshot-dark" src="images/pull-dark.png" alt="Choosing options for a new image, with popular images from Docker Hub." width="1544" height="1184" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="row row-wide">
+                    <h2>Explore every detail</h2>
+                    <p>Get the essentials of any image, container or volume at a glance. Dig into its full configuration, follow a container's logs as they arrive, or trace an image's history layer by&nbsp;layer.</p>
+                    <div class="gallery" data-gallery>
+                        <div class="gallery-items">
+                            <figure class="gallery-item current" id="gallery-item-1" role="tabpanel" aria-labelledby="gallery-tab-1">
+                                <img class="screenshot-light" src="images/logs.png" alt="The output log of a running nginx container." width="2024" height="1228">
+                                <img class="screenshot-dark" src="images/logs-dark.png" alt="The output log of a running nginx container." width="2024" height="1228" loading="lazy">
+                            </figure>
+                            <figure class="gallery-item" id="gallery-item-2" role="tabpanel" aria-labelledby="gallery-tab-2">
+                                <img class="screenshot-light" src="images/history.png" alt="The layer history of the nginx image." width="2024" height="1228">
+                                <img class="screenshot-dark" src="images/history-dark.png" alt="The layer history of the nginx image." width="2024" height="1228" loading="lazy">
+                            </figure>
+                            <figure class="gallery-item" id="gallery-item-3" role="tabpanel" aria-labelledby="gallery-tab-3">
+                                <img class="screenshot-light" src="images/inspect.png" alt="The configuration of a container, shown as structured JSON." width="2024" height="1228">
+                                <img class="screenshot-dark" src="images/inspect-dark.png" alt="The configuration of a container, shown as structured JSON." width="2024" height="1228" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="tabnav-wrapper">
+                            <div class="tabnav" role="tablist" aria-label="Details">
+                                <button class="tabnav-item current" type="button" role="tab" id="gallery-tab-1" aria-selected="true" aria-controls="gallery-item-1">Logs</button>
+                                <button class="tabnav-item" type="button" role="tab" id="gallery-tab-2" aria-selected="false" aria-controls="gallery-item-2" tabindex="-1">History</button>
+                                <button class="tabnav-item" type="button" role="tab" id="gallery-tab-3" aria-selected="false" aria-controls="gallery-item-3" tabindex="-1">Inspect</button>
+                                <span class="tabnav-indicator" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row row-wide">
+                    <h2>Nothing goes&nbsp;unreported</h2>
+                    <p>Containers records every issue with its details and the full output of the task. A powerful interface lets you navigate them, so you can track down a problem long after it&nbsp;happened.</p>
+                    <img class="screenshot screenshot-reports screenshot-light" src="images/reports.png" alt="The Reports section of the dashboard, listing a failed image pull, container start and image build." width="2168" height="1270">
+                    <img class="screenshot screenshot-reports screenshot-dark" src="images/reports-dark.png" alt="The Reports section of the dashboard, listing a failed image pull, container start and image build." width="2168" height="1270" loading="lazy">
+                </div>
+
+                <div class="row row-features">
+                    <div class="column">
+                        <img class="feature-logo" src="images/containerization-logo.png" alt="The Containerization logo." width="256" height="256">
+                        <h2>Built on Containerization</h2>
+                        <p>Containers runs on Apple's open-source Containerization package. Instead of sharing one large virtual machine, every container gets its own lightweight VM with a minimal Linux kernel, so it starts in moments and stays isolated from the rest of your system. The engine runs inside the sandboxed app itself, with no background service or helper to keep&nbsp;running.</p>
+                    </div>
+                    <div class="column">
+                        <img class="feature-logo" src="images/free-icon.png" alt="" width="224" height="224">
+                        <h2>Free, and always will&nbsp;be</h2>
+                        <p>Containers is free to download from the Mac App Store and to use however you like, personally, at work, or across your company. Its source code is open on GitHub, where you can read it, build it, and contribute fixes, features and improvements to the documentation. It's a community-led effort, and every contribution&nbsp;helps.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="router-links" id="download">
+        <div class="router-content">
+            <!-- TODO: Replace with the Mac App Store URL once the app is published. -->
+            <a class="router-link" href="#download">
+                <svg class="router-icon" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22"/><path d="M25 14v20 M17 26l8 8 8-8"/></svg>
+                <strong>Containers for Mac</strong>
+                <span class="router-description">Download Containers from the Mac App Store for&nbsp;free.</span>
+                <span class="more">Download now</span>
+            </a>
+            <a class="router-link" href="documentation/containers">
+                <svg class="router-icon" viewBox="0 0 50 50" aria-hidden="true"><path d="M13 5h17l9 9v31H13Z M30 5v9h9 M19 24h14 M19 31h14 M19 38h9"/></svg>
+                <strong>Documentation</strong>
+                <span class="router-description">Learn to work with images, containers and volumes, and build the app from&nbsp;source.</span>
+                <span class="more">Learn more</span>
+            </a>
+            <a class="router-link" href="https://github.com/try-containers/Containers">
+                <svg class="router-icon" viewBox="0 0 50 50" aria-hidden="true"><path d="M18 14 7 25l11 11 M32 14l11 11-11 11 M28 10l-6 30"/></svg>
+                <strong>Source Code</strong>
+                <span class="router-description">Read the code, build it yourself, and send a pull request on&nbsp;GitHub.</span>
+                <span class="more">View on GitHub</span>
+            </a>
+            <a class="router-link" href="https://github.com/try-containers/Containers/issues/new/choose">
+                <svg class="router-icon" viewBox="0 0 50 50" aria-hidden="true"><path d="M6 9h38v25H22l-10 8v-8H6Z"/></svg>
+                <strong>Feedback</strong>
+                <span class="router-description">Report a bug or request a feature by opening an issue on&nbsp;GitHub.</span>
+                <span class="more">Open an issue</span>
+            </a>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <nav class="breadcrumbs" aria-label="Breadcrumbs">
+                    <ol>
+                        <li><a href="./">Containers</a></li>
+                        <li><span aria-current="page">Overview</span></li>
+                    </ol>
+                </nav>
+                <div class="color-scheme-toggle" role="radiogroup" aria-label="Appearance">
+                    <button type="button" role="radio" data-color-scheme="light">Light</button>
+                    <button type="button" role="radio" data-color-scheme="dark">Dark</button>
+                    <button type="button" role="radio" data-color-scheme="auto">Auto</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Containers. Containers is not affiliated with Apple&nbsp;Inc.</p>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/try-containers/Containers/blob/main/PRIVACY_POLICY.md">Privacy Policy</a></li>
+                    <li><a href="https://github.com/try-containers/Containers/blob/main/LICENSE.md">License</a></li>
+                    <li><a href="https://www.buymeacoffee.com/armartinez">Buy Me a Coffee</a></li>
+                </ul>
+            </div>
+            <p class="footer-legal">Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The Containerization logo is the property of Apple Inc. and is used under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License&nbsp;2.0</a>. The heart icon is from <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, Copyright © Microsoft Corporation, and is used under the <a href="https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE">MIT&nbsp;License</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
