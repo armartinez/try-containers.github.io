@@ -17,3 +17,10 @@
 html[data-in-app-help] custom-footer {
     display: none;
 }
+
+/* The app's help window has its own sidebar, breadcrumbs and search, as Xcode's documentation
+   window does, so DocC's navigation bar and navigator give way to the article. */
+html[data-in-app-help] .documentation-nav,
+html[data-in-app-help] .adjustable-sidebar-width > .sidebar {
+    display: none;
+}
